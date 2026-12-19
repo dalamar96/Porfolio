@@ -73,14 +73,6 @@ export const gridItems = [
 
 export const projects = [
   {
-    id: 1,
-    title: "Online Shopping For Photographers and Models",
-    des: "A place for photographers and models to get various outfits and lingerie to expand their looks for photo sessions.",
-    img: "/p5.svg",
-    iconLists: ["/next.svg", "/tail.svg", "/ts.svg", "/wix.svg"],
-    //link: "Under Construction",
-  },
-  {
     id: 2,
     title: "Confidential Project",
     des: "A project that I can't disclose yet, but has to do with profiles and data of Adult Industry Workers.",
@@ -89,12 +81,12 @@ export const projects = [
     //link: "Under Construction",
   },
   {
-    id: 3,
-    title: "Coastal Sinsations",
-    des: "An adult novelty and toy store that also offers informational posts about sexual health and wellness.",
-    img: "/coastalsin.png",
-    iconLists: ["/wordpress.svg", "/woocommerce.svg"],
-    link: "https://coastalsinsations.com",
+    id: 4,
+    title: "Snap Critique",
+    des: "An AI-powered photography critique engine that gives honest analysis, composition scoring, and improvement checklists for your shots.",
+    img: "/snapcritique.jpg",
+    iconLists: ["/next.svg", "/tail.svg", "/ts.svg"],
+    link: "https://snapcritique.com",
   },
 ];
 
