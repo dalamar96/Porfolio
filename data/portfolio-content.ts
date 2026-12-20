@@ -367,67 +367,74 @@ export const studies = [
 ];
 export const journal = [
   {
-  "slug": "slow-down-frontier-ai-not-business-adoption",
-  "date": "2026-12-20",
-  "title": "Slow Down Frontier AI, Not Business Adoption",
-  "tag": "Perspective · AI strategy",
-  "intro": "I believe we can take the risks of advancing artificial intelligence seriously without asking businesses to put their own progress on hold. Developing the next generation of foundation models and applying the capabilities already available to us are two different problems, and they deserve two different strategies.",
-  "body": [
-    "Much of the public discussion about AI treats technological progress as one continuous race. When people call for slowing AI development, that can mean anything from pausing the training of increasingly capable foundation models to discouraging ordinary companies from automating everyday work. Those are not the same decision. A company using today's model to improve document search is doing something fundamentally different from a research laboratory attempting to build a substantially more powerful general-purpose model."
-  ],
-  "sections": [
-    {
-      "heading": "1. Frontier research should earn the right to move faster",
-      "paragraphs": [
-        "There is a reasonable argument for slowing down certain types of frontier-model research, particularly when new capabilities are arriving faster than our ability to understand, evaluate and contain their risks. A sufficiently capable model can be used in many different contexts, including ones its developers never anticipated. Improving autonomous reasoning, tool use and the ability to act independently may amplify the consequences of mistakes as well as the benefits.",
-        "I don't think the answer is to stop researching AI altogether. We should keep investing in evaluation, security, interpretability, reliability and safeguards that help determine whether a more capable system is ready to be deployed. When a new model introduces meaningful new risks, it is reasonable to require stronger evidence before proceeding. The pace of research should be constrained by what we can demonstrate about the system, not simply by what our competitors are doing."
-      ]
-    },
-    {
-      "heading": "2. The geopolitical reality complicates any unilateral pause",
-      "paragraphs": [
-        "The difficult part is that we are not developing AI in isolation. Nations have different legal systems, security priorities, economic incentives and approaches to regulation. A restriction adopted in the United States does not automatically become an equivalent restriction in another jurisdiction. Companies operating internationally may still have obligations in the markets where they operate, but we cannot assume that every country or research organization will follow the same standards at the same pace.",
-        "This isn't an argument that other nations have no safety standards or that we should abandon ours. The 2026 International AI Safety Report discusses both efforts toward common approaches and the challenges created by uneven governance and regulatory differences across borders. [1] My concern is that a unilateral slowdown, without credible international coordination, could change who develops the next generation of capabilities rather than reliably reducing the underlying risk.",
-        "We should pursue cooperation around the risks that cross national boundaries, including shared evaluation practices and incident reporting, while continuing to develop the ability to understand and defend against emerging capabilities. Maintaining technical competence and maintaining responsible standards should reinforce one another; we shouldn't have to choose between them."
-      ]
-    },
-    {
-      "heading": "3. Businesses are competing in a different race",
-      "paragraphs": [
-        "Most businesses are not training frontier foundation models. They are trying to solve practical problems with capabilities that already exist: searching internal documentation, extracting information from records, generating test cases, assisting customer support and automating repetitive workflows. None of those activities requires waiting for artificial general intelligence or the next major foundation-model release.",
-        "If two competing businesses have access to the same tools, the one that learns how to apply them effectively may be able to deliver faster, operate at a lower cost or provide a better customer experience. Those advantages can compound as its people learn which workflows benefit from AI, which applications are reliable and how to integrate the technology into existing systems. A company that waits for the entire AI industry to settle could lose more than access to a model. It could lose years of organizational learning.",
-        "There is a danger on the other side, too. Adopting AI because everyone else is doing it can waste money, expose confidential information and create unreliable business processes. Access to a model is not a competitive advantage by itself. The advantage comes from understanding the business problem, the data, the workflow and how to evaluate whether the technology actually improves the result."
-      ]
-    },
-    {
-      "heading": "4. Move forward, but with engineering discipline",
-      "paragraphs": [
-        "I would encourage businesses to start with a bounded, measurable workflow instead of trying to transform the entire organization overnight. Establish a baseline for the time and quality of the current process, select an existing model appropriate to the task, protect the data, and test the result against representative examples. Keep people accountable for decisions that have meaningful consequences.",
-        "Make evaluation and oversight part of the application itself: limit what tools an AI agent can use, validate structured outputs, track failures and make changes reversible. NIST's voluntary AI Risk Management Framework and its generative AI profile offer useful starting points for this kind of risk management. [2] The right level of oversight depends on the use case; suggesting a code comment is not equivalent to controlling a financial transaction or making a decision about a person's employment.",
-        "Where privacy, security or operating costs make it practical, local inference is also worth considering. It can give a business more control over where information is processed. It does not remove the need for security, testing or governance, but it is another way to design an application around the organization's actual requirements rather than defaulting to a particular provider."
-      ]
-    },
-    {
-      "heading": "The bottom line",
-      "paragraphs": [
-        "I see no contradiction between advocating caution at the frontier and encouraging responsible AI adoption throughout the economy. Let's be deliberate about creating more powerful models, especially when the consequences of those capabilities are uncertain. At the same time, let's become better at using the tools we already have. Slowing the rate of frontier research need not mean slowing the rate at which businesses learn, build and improve.",
-        "The companies that stand out will not necessarily be the ones with access to the most advanced model. They will be the ones that know how to turn available capabilities into dependable solutions that deliver measurable value. That is the opportunity I believe engineers and business leaders should be focused on today."
-      ]
-    }
-  ],
-  "sources": [
-    {
-      "id": 1,
-      "label": "International AI Safety Report 2026 — risk management and international coordination",
-      "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
-    },
-    {
-      "id": 2,
-      "label": "NIST — Artificial Intelligence Risk Management Framework and Generative AI Profile",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
-    }
-  ]
-},
+    "slug": "slow-down-frontier-ai-not-business-adoption",
+    "date": "2026-12-20",
+    "title": "Slow Down Frontier AI, Not Business Adoption",
+    "tag": "Perspective · AI strategy",
+    "intro": "I believe we can take the risks of advancing artificial intelligence seriously without asking businesses to put their own progress on hold. Developing the next generation of foundation models and applying the capabilities already available to us are two different problems, and they deserve two different strategies.",
+    "body": [
+      "Much of the public discussion about AI treats technological progress as one continuous race. When people call for slowing AI development, that can mean anything from pausing the training of increasingly capable foundation models to discouraging ordinary companies from automating everyday work. Those are not the same decision. A company using today's model to improve document search is doing something fundamentally different from a research laboratory attempting to build a substantially more powerful general-purpose model."
+    ],
+    "sections": [
+      {
+        "heading": "1. Frontier research should earn the right to move faster",
+        "paragraphs": [
+          "There is a reasonable argument for slowing down certain types of frontier-model research, particularly when new capabilities are arriving faster than our ability to understand, evaluate and contain their risks. A sufficiently capable model can be used in many different contexts, including ones its developers never anticipated.",
+          "It reminds me of the 1985 movie Real Genius. Val Kilmer's character, Chris Knight, is working on a high-powered laser so he can finish college and get on with his career. What he doesn't know is that his professor has already made arrangements with the military to use the laser for a very different purpose. [3]",
+          "Chris knew what he was building, but he didn't know what it was really being built for. That distinction matters with AI, too. The intentions of the people developing a foundation model do not necessarily determine what someone else will do with it. Improving autonomous reasoning, tool use and the ability to act independently may amplify the consequences of mistakes as well as the benefits.",
+          "I don't think the answer is to stop researching AI altogether. We should keep investing in evaluation, security, interpretability, reliability and safeguards that help determine whether a more capable system is ready to be deployed. When a new model introduces meaningful new risks, it is reasonable to require stronger evidence before proceeding. The pace of research should be constrained by what we can demonstrate about the system, not simply by what our competitors are doing."
+        ]
+      },
+      {
+        "heading": "2. The geopolitical reality complicates any unilateral pause",
+        "paragraphs": [
+          "The difficult part is that we are not developing AI in isolation. Nations have different legal systems, security priorities, economic incentives and approaches to regulation. A restriction adopted in the United States does not automatically become an equivalent restriction in another jurisdiction. Companies operating internationally may still have obligations in the markets where they operate, but we cannot assume that every country or research organization will follow the same standards at the same pace.",
+          "This isn't an argument that other nations have no safety standards or that we should abandon ours. The 2026 International AI Safety Report discusses both efforts toward common approaches and the challenges created by uneven governance and regulatory differences across borders. [1] My concern is that a unilateral slowdown, without credible international coordination, could change who develops the next generation of capabilities rather than reliably reducing the underlying risk.",
+          "We should pursue cooperation around the risks that cross national boundaries, including shared evaluation practices and incident reporting, while continuing to develop the ability to understand and defend against emerging capabilities. Maintaining technical competence and maintaining responsible standards should reinforce one another; we shouldn't have to choose between them."
+        ]
+      },
+      {
+        "heading": "3. Businesses are competing in a different race",
+        "paragraphs": [
+          "Most businesses are not training frontier foundation models. They are trying to solve practical problems with capabilities that already exist: searching internal documentation, extracting information from records, generating test cases, assisting customer support and automating repetitive workflows. None of those activities requires waiting for artificial general intelligence or the next major foundation-model release.",
+          "If two competing businesses have access to the same tools, the one that learns how to apply them effectively may be able to deliver faster, operate at a lower cost or provide a better customer experience. Those advantages can compound as its people learn which workflows benefit from AI, which applications are reliable and how to integrate the technology into existing systems. A company that waits for the entire AI industry to settle could lose more than access to a model. It could lose years of organizational learning.",
+          "There is a danger on the other side, too. Adopting AI because everyone else is doing it can waste money, expose confidential information and create unreliable business processes. Access to a model is not a competitive advantage by itself. The advantage comes from understanding the business problem, the data, the workflow and how to evaluate whether the technology actually improves the result."
+        ]
+      },
+      {
+        "heading": "4. Move forward, but with engineering discipline",
+        "paragraphs": [
+          "I would encourage businesses to start with a bounded, measurable workflow instead of trying to transform the entire organization overnight. Establish a baseline for the time and quality of the current process, select an existing model appropriate to the task, protect the data, and test the result against representative examples. Keep people accountable for decisions that have meaningful consequences.",
+          "Make evaluation and oversight part of the application itself: limit what tools an AI agent can use, validate structured outputs, track failures and make changes reversible. NIST's voluntary AI Risk Management Framework and its generative AI profile offer useful starting points for this kind of risk management. [2] The right level of oversight depends on the use case; suggesting a code comment is not equivalent to controlling a financial transaction or making a decision about a person's employment.",
+          "Where privacy, security or operating costs make it practical, local inference is also worth considering. It can give a business more control over where information is processed. It does not remove the need for security, testing or governance, but it is another way to design an application around the organization's actual requirements rather than defaulting to a particular provider."
+        ]
+      },
+      {
+        "heading": "The bottom line",
+        "paragraphs": [
+          "I see no contradiction between advocating caution at the frontier and encouraging responsible AI adoption throughout the economy. Let's be deliberate about creating more powerful models, especially when the consequences of those capabilities are uncertain. At the same time, let's become better at using the tools we already have. Slowing the rate of frontier research need not mean slowing the rate at which businesses learn, build and improve.",
+          "The companies that stand out will not necessarily be the ones with access to the most advanced model. They will be the ones that know how to turn available capabilities into dependable solutions that deliver measurable value. That is the opportunity I believe engineers and business leaders should be focused on today."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": 1,
+        "label": "International AI Safety Report 2026 — risk management and international coordination",
+        "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026"
+      },
+      {
+        "id": 2,
+        "label": "NIST — Artificial Intelligence Risk Management Framework and Generative AI Profile",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      },
+      {
+        "id": 3,
+        "label": "Sony Pictures — Real Genius (1985), film synopsis",
+        "url": "https://www.sonypictures.com/movies/realgenius"
+      }
+    ]
+  },
   {
     "slug": "local-first-wearable-memory",
     "date": "2026-12-20",
