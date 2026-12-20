@@ -1,33 +1,25 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-
 import "./globals.css";
 import { ThemeProvider } from "./provider";
+import JsonLd from "@/components/SeoJsonLd";
+import { SITE_URL, homeSeo, metadataFor, person, website } from "@/data/seo";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Chad's Portfolio",
-  description: "Dynamic Web Design and Development Portfolio",
+  metadataBase: new URL(SITE_URL),
+  ...metadataFor(homeSeo),
+  applicationName: "Chad Naujoks",
+  icons: {icon: "/icon.svg"},
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/jsm-logo.png" sizes="any" />
-      </head>
+    <html lang="en-US" suppressHydrationWarning>
       <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <JsonLd graph={[person, website]} />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>

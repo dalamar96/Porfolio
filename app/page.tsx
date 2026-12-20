@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Clients from "@/components/home/Clients";
 import { workExperience } from "@/data";
+import { journal } from "@/data/portfolio-content";
+import { homeSeo, metadataFor, webPage, PERSON_ID } from "@/data/seo";
+import JsonLd from "@/components/SeoJsonLd";
 import { EffectCard, ProjectVisual, SystemVisual } from "@/components/home/PortfolioEffects";
 
 const portfolioStyles = "\n.ai-portfolio {\n  background: radial-gradient(ellipse at 15% 2%, rgba(76,29,149,.23), transparent 34rem), radial-gradient(ellipse at 85% 14%, rgba(8,145,178,.13), transparent 40rem), #070817;\n}\n.ai-portfolio .portfolio-nav { position: relative; background: rgba(7,8,23,.65); backdrop-filter: blur(20px); }\n.ai-portfolio .portfolio-nav a { transition: color 160ms ease; }\n.ai-portfolio .portfolio-hero { isolation: isolate; }\n.ai-portfolio .portfolio-hero::before {\n  content:\"\"; position:absolute; pointer-events:none; inset: -1px -12px 0; z-index:-1; opacity:.25;\n  background-image: linear-gradient(rgba(103,232,249,.14) 1px,transparent 1px), linear-gradient(90deg,rgba(103,232,249,.14) 1px,transparent 1px);\n  background-size: 42px 42px; mask-image: radial-gradient(ellipse at 74% 45%, #000 0%, transparent 72%);\n}\n.ai-portfolio .portfolio-name { display:inline-flex; align-items:center; gap:.5rem; }\n.ai-portfolio .portfolio-name::before { content:\"\"; width:12px;height:12px; background:linear-gradient(145deg,#67e8f9,#a78bfa); transform:rotate(45deg); border-radius:3px; box-shadow:0 0 14px #67e8f977; }\n.ai-portfolio .portfolio-gradient-title { color:#a5f3fc; background:linear-gradient(100deg,#67e8f9 5%,#a78bfa 48%,#f0abfc 85%,#67e8f9 100%); background-size:220% auto; background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:portfolio-gradient 9s ease-in-out infinite alternate; }\n@keyframes portfolio-gradient { to { background-position: 100% center; } }\n.ai-portfolio .portfolio-panel { position:relative; background:linear-gradient(145deg,rgba(22,23,52,.92),rgba(10,15,32,.94)); box-shadow:0 8px 30px rgba(0,0,0,.15); transition:border-color .2s,box-shadow .2s; }\n.ai-portfolio .portfolio-panel:hover { border-color:#a78bfa66; box-shadow:0 14px 45px rgba(76,29,149,.12); }\n.ai-portfolio .portfolio-hero-panel { border-color:#67e8f935; box-shadow: 0 0 40px rgba(8,145,178,.10), 0 25px 80px #0005; }\n.ai-portfolio .portfolio-system-visual { margin:1.25rem 0; border:1px solid #67e8f930; border-radius:12px; padding:12px 14px 10px; background:radial-gradient(ellipse at center,#27205c88,transparent 75%),repeating-linear-gradient(0deg,transparent 0 23px,#67e8f909 23px 24px),#090b1c; }\n.ai-portfolio .portfolio-signal { animation:portfolio-flow 4s linear infinite; }\n.ai-portfolio .portfolio-orbit { transform-origin:180px 80px; animation:portfolio-orbit 4s ease-in-out infinite; }\n.ai-portfolio .portfolio-node { animation:portfolio-node 3.2s ease-in-out infinite; }\n@keyframes portfolio-flow { to { stroke-dashoffset:-72; } }\n@keyframes portfolio-orbit { 0%,100% { transform:scale(.92); opacity:.4; } 50% {transform:scale(1.08);opacity:.9;} }\n@keyframes portfolio-node { 0%,100% { opacity:.65; } 50% { opacity:1; } }\n.ai-portfolio .portfolio-cta { background:linear-gradient(115deg,#67e8f9,#a78bfa); box-shadow:0 0 28px #67e8f922; transition:transform .2s,box-shadow .2s; }\n.ai-portfolio .portfolio-cta:hover { transform:translateY(-2px);box-shadow:0 0 36px #a78bfa66; }\n.ai-portfolio .portfolio-effect-card { --mx:50%; --my:35%; --rx:0deg; --ry:0deg; min-width:0; perspective:1100px; position:relative; }\n.ai-portfolio .portfolio-effect-surface { min-height:100%; height:100%; position:relative; display:flex; flex-direction:column; isolation:isolate; overflow:hidden; padding:1.5rem; border-radius:20px; border:1px solid #ffffff18; background:linear-gradient(145deg,#10142c 0%,#0a0d20 95%); box-shadow:0 10px 35px #0004; transition:transform 180ms ease-out,border-color 200ms ease,box-shadow 200ms ease; }\n.ai-portfolio .portfolio-effect-surface > :not(.portfolio-spotlight) { position:relative; z-index:1; }\n.ai-portfolio .portfolio-spotlight { position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(450px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%); opacity:.25; transition:opacity 180ms ease; z-index:0; }\n.ai-portfolio .portfolio-effect-surface::after { content:\"\"; position:absolute; inset:0; padding:1px; border-radius:inherit; background:radial-gradient(250px circle at var(--mx) var(--my),var(--accent),transparent 80%); mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; pointer-events:none; opacity:0; transition:opacity 200ms; z-index:2; }\n.ai-portfolio .portfolio-effect-card:focus-within .portfolio-effect-surface { border-color:var(--accent); }\n.ai-portfolio .portfolio-effect-card:focus-within .portfolio-spotlight { opacity:.7; }\n.ai-portfolio .portfolio-project-visual { min-height:124px; overflow:hidden; position:relative; margin-bottom:1.25rem; display:flex; justify-content:center; align-items:center; border:1px solid color-mix(in srgb,currentColor 23%,transparent); border-radius:12px; background:radial-gradient(ellipse at 60% 50%,color-mix(in srgb,currentColor 10%,transparent),transparent 75%), repeating-linear-gradient(90deg,transparent 0 19px,#ffffff07 19px 20px), repeating-linear-gradient(0deg,transparent 0 19px,#ffffff07 19px 20px),#090c1f; }\n.ai-portfolio .portfolio-project-art { width: min(52%,190px); min-width:110px; height:auto; margin:18px 0 9px; filter:drop-shadow(0px 0px 6px currentColor); transition:transform 350ms ease,filter 350ms ease; }\n.ai-portfolio .portfolio-project-index { position:absolute; top:10px; left:11px; font-family:monospace; font-size:10px; letter-spacing:.09em; opacity:.9; }\n.ai-portfolio .portfolio-corner { position:absolute; right:12px; bottom:7px; font-family:monospace; font-size:17px; opacity:.7; }\n.ai-portfolio .portfolio-category { color:var(--accent); }\n.ai-portfolio .portfolio-status { color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,transparent); border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); }\n.ai-portfolio .portfolio-contribution { border-color:var(--accent); }\n.ai-portfolio .portfolio-project-link { color:var(--accent); }\n.ai-portfolio .portfolio-tech { background:color-mix(in srgb,var(--accent) 5%,transparent); transition:background .2s,border-color .2s; }\n.ai-portfolio .portfolio-effect-card:hover .portfolio-tech { border-color:color-mix(in srgb,var(--accent) 25%,transparent); }\n.ai-portfolio .portfolio-section-label::before { content:\"\"; display:inline-block; vertical-align:middle; margin-right:.75rem; width:18px; height:2px; background:#67e8f9; box-shadow:0 0 9px #67e8f9; }\n.ai-portfolio .portfolio-timeline { border-left:2px solid #67e8f955; }\n.ai-portfolio a:focus-visible { outline:2px solid #67e8f9; outline-offset:5px; border-radius:4px; }\n@media (min-width:640px) { .ai-portfolio .portfolio-effect-surface { padding:2rem; } }\n@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {\n  .ai-portfolio .portfolio-effect-card:hover .portfolio-effect-surface { transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px); border-color:color-mix(in srgb,var(--accent) 70%,transparent); box-shadow:0 18px 45px color-mix(in srgb,var(--accent) 14%,#0008); }\n  .ai-portfolio .portfolio-effect-card:hover .portfolio-spotlight { opacity:1; }\n  .ai-portfolio .portfolio-effect-card:hover .portfolio-effect-surface::after { opacity:1; }\n  .ai-portfolio .portfolio-effect-card:hover .portfolio-project-art { transform:scale(1.075); filter:drop-shadow(0px 0px 9px currentColor); }\n}\n@media (prefers-reduced-motion:reduce) {\n  .ai-portfolio *, .ai-portfolio *::before, .ai-portfolio *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }\n  .ai-portfolio .portfolio-cta:hover { transform:none; }\n}\n";
 
-export const metadata: Metadata = {
-  title: "Chad Naujoks | Lead Software Engineer & Applied AI",
-  description:
-    "Chad Naujoks — engineering leadership, applied AI, retrieval systems, local inference, and intelligent automation. Selected projects and ongoing research.",
-};
+export const metadata: Metadata = metadataFor(homeSeo);
 
 const projects = [
   {
@@ -143,6 +142,7 @@ const section = "scroll-mt-24 py-12 sm:py-20";
 export default function Home() {
   return (
     <main className="ai-portfolio min-h-screen text-white">
+      <JsonLd graph={[{...webPage(homeSeo,"ProfilePage"),mainEntity:{"@id":PERSON_ID}}]}/>
       <style>{portfolioStyles}</style>
       <header className="portfolio-nav border-b border-white/10">
         <nav
@@ -167,12 +167,11 @@ export default function Home() {
           <div className="lg:col-span-3">
             <p className={eyebrow}>Lead software engineer · Applied AI</p>
             <h1 className="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              Building the next generation of <span className="portfolio-gradient-title">intelligent systems.</span>
+              Building the next generation of <span className="portfolio-gradient-title">intelligent AI systems.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-white-100 sm:text-xl">
               I&apos;m Chad Naujoks, a software engineering lead based in Virginia Beach, Virginia.
-              My work is evolving from enterprise application development toward AI architecture,
-              developer enablement, and reliable intelligent automation.
+              My work is evolving from enterprise application development and C#/.NET engineering toward AI systems architecture, retrieval-augmented generation (RAG), developer enablement, local AI, and reliable intelligent automation.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="portfolio-cta rounded-lg px-5 py-3 font-semibold text-slate-950">Explore AI work</a>
@@ -206,7 +205,7 @@ export default function Home() {
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">AI <span className="portfolio-gradient-title">portfolio</span></h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-white-100">
             A mix of launched software, open-source experiments, prototypes, and active research.
-            Each project is labeled by its actual stage. Read its case study for architecture, decisions, evidence and next steps.
+            Explore my practical work in multimodal AI, Model Context Protocol (MCP) tooling, retrieval and AI memory, business process automation, and multi-agent systems. Each project is labeled by its actual stage, with a dedicated case study explaining the architecture and evidence.
           </p>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             {projects.map((project, index) => (
@@ -228,7 +227,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-                  <Link href={"/portfolio/case-studies/" + caseSlugs[index]} className="portfolio-project-link font-semibold hover:underline">Read case study →</Link>
+                  <Link href={"/portfolio/case-studies/" + caseSlugs[index]} aria-label={"Read the "+project.title+" case study"} className="portfolio-project-link font-semibold hover:underline">Read case study →</Link>
                   {project.link && (
                     <a href={project.link} target="_blank" rel="noreferrer" className="text-white-100 hover:text-white hover:underline">
                       {project.linkLabel} <span aria-hidden="true">↗</span>
@@ -245,18 +244,12 @@ export default function Home() {
           <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Engineering <span className="portfolio-gradient-title">journal</span></h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-white-100">Notes from what I&apos;m building, testing, and learning. Follow new milestones as the work progresses.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <Link href="/portfolio/journal/local-first-wearable-memory" className={panel + " block hover:border-cyan-300/50"}>
-              <p className="text-xs uppercase tracking-wider text-cyan-300">Dec 20, 2026 · In development</p>
-              <h3 className="mt-3 text-xl font-semibold">Building a wearable AI memory system without vendor AI</h3>
-              <p className="mt-3 text-sm text-white-100">A working capture and dashboard, with local batch transcription as the next milestone.</p>
-              <p className="mt-4 font-semibold text-purple">Read entry →</p>
-            </Link>
-            <Link href="/portfolio/journal/reranking-needs-evaluation" className={panel + " block hover:border-cyan-300/50"}>
-              <p className="text-xs uppercase tracking-wider text-cyan-300">Dec 20, 2026 · Experiment</p>
-              <h3 className="mt-3 text-xl font-semibold">Reranking is not automatically an improvement</h3>
-              <p className="mt-3 text-sm text-white-100">A small synthetic experiment demonstrates why retrieval and ranking must be measured separately.</p>
-              <p className="mt-4 font-semibold text-purple">Read entry →</p>
-            </Link>
+            {journal.slice(0,2).map(entry=><Link key={entry.slug} href={"/portfolio/journal/"+entry.slug} className={panel+" block hover:border-cyan-300/50"}>
+              <p className="text-xs uppercase tracking-wider text-cyan-300"><time dateTime={entry.date}>{new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(entry.date+"T12:00:00Z"))}</time> · {entry.tag}</p>
+              <h3 className="mt-3 text-xl font-semibold">{entry.title}</h3>
+              <p className="mt-3 text-sm text-white-100">{entry.intro}</p>
+              <p className="mt-4 font-semibold text-purple">Read journal entry →</p>
+            </Link>)}
           </div>
           <Link href="/portfolio/journal" className="mt-6 inline-block text-purple font-semibold hover:underline">Explore all journal entries →</Link>
         </section>
@@ -265,7 +258,7 @@ export default function Home() {
           <p className={eyebrow}>What I bring</p>
           <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Software engineering meets AI</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-white-100">
-            Years of building and maintaining enterprise software shape how I approach AI: solve the right problem, design for real users, and make the system maintainable by a team.
+            Years of building and maintaining enterprise software shape how I approach applied artificial intelligence: connect language models to useful data and tools, evaluate their outputs, design secure workflows for real users, and make systems maintainable by engineering teams.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {capabilities.map((capability) => (
