@@ -99,98 +99,17 @@ const projects = [
       "Defining task contracts, orchestration, evaluation checkpoints, durable knowledge, and human approval boundaries before expanding autonomy.",
     stack: ["Python", "Agent orchestration", "Local LLMs"],
   },
+  {
+    title: "Local-First AI Memory System",
+    status: "In development",
+    category: "Wearable AI & privacy",
+    summary: "A personal alternative to vendor-cloud wearable assistants: capture audio on a Pixel Watch, keep it on my own infrastructure, and build local AI-powered memory.",
+    contribution: "The watch app and C# dashboard/service store audio today. On-demand local transcription, summaries and searchable memory are planned next.",
+    stack: ["Pixel Watch", "C#/.NET", "Local audio storage", "Local AI (planned)"],
+  },
 ];
 
-const caseStudies = [
-  {
-    "flow": [
-      "Image + EXIF",
-      "Multimodal analysis",
-      "Structured critique",
-      "Learning feedback"
-    ],
-    "decision": "Feedback should be actionable rather than an unstructured chat response. Use image context and structured assessment fields so the application can present scores, priority-ranked improvements, and follow-up exercises.",
-    "validation": "The product, accounts, credit flows and analysis experience are implemented. No accuracy benchmark or customer outcome is claimed here.",
-    "next": "Compare critique consistency across representative photo categories, evaluate feedback usefulness, and track which recommendations users act on."
-  },
-  {
-    "flow": [
-      "Developer request",
-      "MCP tools",
-      "Knowledge retrieval",
-      "Reviewed code"
-    ],
-    "decision": "Separate the reusable tool interface from the coding assistant. Centralize engineering knowledge rather than duplicating standards in every repository.",
-    "validation": "An initial service with retrieval is working. The details shown are a general architectural description, not employer source code, infrastructure or internal data.",
-    "next": "Use synthetic coding tasks to compare retrieval quality, tool calls, response latency, and human review effort."
-  },
-  {
-    "flow": [
-      "Inbound event",
-      "Tenant routing",
-      "Background job",
-      "Business action"
-    ],
-    "decision": "Treat tenant configuration as data rather than custom application code. Keep incoming webhooks lightweight, put slower work in a queue, and make retries idempotent.",
-    "validation": "The platform foundation and operational checks exist; the scope and outcomes of live AI use are not quantified here.",
-    "next": "Measure end-to-end response quality, failure recovery, per-tenant costs, and the usefulness of human escalation."
-  },
-  {
-    "flow": [
-      "Bookmark import",
-      "Optional local inference",
-      "Tags + scores",
-      "Graph / export"
-    ],
-    "decision": "Make AI enrichment optional rather than a required cloud dependency. Preserve user ownership of the original bookmarks and support portable exports.",
-    "validation": "Open-source browser application with documented local-model integration and offline fallback.",
-    "next": "Evaluate tagging consistency, duplicate handling, and the usefulness of graph clustering against manually labeled bookmarks."
-  },
-  {
-    "flow": [
-      "Conversation",
-      "Knowledge lookup",
-      "Model response",
-      "Persistent memory"
-    ],
-    "decision": "Keep relevant past context separate from the immediate conversation so retrieval can supply information when needed rather than appending all history.",
-    "validation": "Open-source early prototype; it is not presented as a production-grade memory system.",
-    "next": "Add tests for irrelevant memory, stale facts, conflict resolution, and context budget management."
-  },
-  {
-    "flow": [
-      "Capture",
-      "Knowledge + tasks",
-      "Specialized services",
-      "Personal dashboard"
-    ],
-    "decision": "Keep the knowledge and task layer local-first, with modular services sharing stable interfaces rather than coupling the entire system to one model.",
-    "validation": "The personal operating system is under development. Multiple-agent orchestration is a direction for expansion, not a finished feature.",
-    "next": "Prove a repeatable capture-to-task workflow with durable state, error recovery, and user-controlled data."
-  },
-  {
-    "flow": [
-      "Labeled questions",
-      "Candidate retrieval",
-      "Reranking",
-      "Rank metrics"
-    ],
-    "decision": "Compare the same candidate IDs before and after reranking, and measure recall independently of rank quality. A visually compelling embedding map alone cannot prove that a search is correct.",
-    "validation": "A runnable synthetic lexical-vector demonstration is linked below. The broader embedding and reranker workbench is still a research design.",
-    "next": "Extend the same evaluation contract to real embedding models on synthetic or approved corpora; compare recall, rank quality, and latency."
-  },
-  {
-    "flow": [
-      "Discovery",
-      "Research",
-      "Prototype + test",
-      "Decision + iterate"
-    ],
-    "decision": "Treat autonomous agents as bounded services with explicit task contracts, persistent evidence, evaluation gates and human approval before consequential actions.",
-    "validation": "Experimental architecture and prototyping direction; a fully autonomous lab is not claimed to be operational.",
-    "next": "Build one complete discovery-to-experiment loop and verify whether it generates reproducible evidence of a useful opportunity."
-  }
-];
+const caseSlugs = ["snapcritique","developer-ai-enablement","workflow-automation","neurovault","knowledge-chatbot","mission-control","retrieval-evaluation","forge","local-ai-memory"];
 
 const capabilities = [
   {
@@ -234,7 +153,8 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-white-100">
             <a href="#about" className="hover:text-white">About</a>
             <a href="#projects" className="hover:text-white">AI Projects</a>
-            <a href="#labs" className="hover:text-white">Lab</a>
+            <Link href="/portfolio/case-studies" className="hover:text-white">Case studies</Link>
+            <Link href="/portfolio/journal" className="hover:text-white">Journal</Link>
             <a href="#experience" className="hover:text-white">Experience</a>
             <Link href="/services" className="hover:text-white">Services</Link>
             <a href="#contact" className="hover:text-white">Contact</a>
@@ -285,11 +205,12 @@ export default function Home() {
           <p className={eyebrow}>Selected work</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">AI <span className="portfolio-gradient-title">portfolio</span></h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-white-100">
-            Explore launched software, open-source experiments, prototypes, and active research. Open the engineering notes on each project to see the architecture, design decisions, and validation work.
+            A mix of launched software, open-source experiments, prototypes, and active research.
+            Each project is labeled by its actual stage. Read its case study for architecture, decisions, evidence and next steps.
           </p>
           <div className="mt-9 grid gap-5 md:grid-cols-2">
             {projects.map((project, index) => (
-              <EffectCard key={project.title} index={index}>
+              <EffectCard key={project.title} index={index} className={index===projects.length-1 ? "md:col-span-2" : ""}>
                 <ProjectVisual index={index} />
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="portfolio-category text-xs font-semibold uppercase tracking-wider">{project.category}</p>
@@ -306,72 +227,38 @@ export default function Home() {
                     <li key={tech} className="portfolio-tech rounded-md border border-white/10 px-2.5 py-1">{tech}</li>
                   ))}
                 </ul>
-                <details className="mt-5 rounded-xl border border-white/10 bg-black-100/50 p-4">
-                  <summary className="portfolio-category cursor-pointer font-semibold text-sm">Architecture & engineering notes</summary>
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed">
-                    <div>
-                      <p className="mb-2 text-xs uppercase tracking-widest text-white-100">System flow</p>
-                      <ol className="flex flex-wrap items-center gap-2" aria-label="Simplified conceptual architecture">
-                        {caseStudies[index].flow.map((stage, i) => (
-                          <li key={stage} className="flex items-center gap-2">
-                            {i > 0 && <span className="portfolio-category" aria-hidden="true">→</span>}
-                            <span className="rounded-md border border-white/15 px-2 py-1 text-xs">{stage}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                    <div><p className="portfolio-category font-semibold">Design decision</p><p className="mt-1 text-white-100">{caseStudies[index].decision}</p></div>
-                    <div><p className="portfolio-category font-semibold">Current evidence</p><p className="mt-1 text-white-100">{caseStudies[index].validation}</p></div>
-                    <div><p className="portfolio-category font-semibold">Next experiment</p><p className="mt-1 text-white-100">{caseStudies[index].next}</p></div>
-                  </div>
-                </details>
-                {project.title === "Retrieval Evaluation Lab" && <Link href="/labs/retrieval.html" className="portfolio-project-link mt-5 font-semibold hover:underline">Launch interactive lab <span aria-hidden="true">↗</span></Link>}
-                {project.link && (
-                  <a href={project.link} target="_blank" rel="noreferrer" className="portfolio-project-link mt-auto pt-5 font-semibold hover:underline">
-                    {project.linkLabel} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
+                <div className="mt-auto pt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                  <Link href={"/portfolio/case-studies/" + caseSlugs[index]} className="portfolio-project-link font-semibold hover:underline">Read case study →</Link>
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noreferrer" className="text-white-100 hover:text-white hover:underline">
+                      {project.linkLabel} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
               </EffectCard>
             ))}
           </div>
         </section>
 
-        <section id="labs" className={section + " border-t border-white/10"}>
-          <p className={eyebrow}>Public experiments · Interactive</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">See the engineering in action</h2>
-          <div className={panel + " mt-8 grid gap-8 lg:grid-cols-5"}>
-            <div className="lg:col-span-3">
-              <span className="inline-block rounded-full border border-cyan-400/40 px-3 py-1 text-xs font-semibold text-cyan-300">Runnable demo · no API key</span>
-              <h3 className="mt-4 text-3xl font-bold">Retrieval Evaluation Lab</h3>
-              <p className="mt-4 leading-relaxed text-white-100">Choose a query and candidate limit, then compare a lexical TF-IDF cosine search with an explainable reranker. Inspect the documents, ranking changes, relevance labels, and quality metrics. The data is entirely synthetic and the calculations run locally in your browser.</p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/labs/retrieval.html" className="portfolio-cta rounded-lg px-5 py-3 font-semibold text-slate-950">Try the live experiment ↗</Link>
-                <a href="https://github.com/dalamar96/Porfolio/blob/ai-portfolio-case-studies/public/labs/retrieval.html" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-5 py-3 hover:border-purple">View source</a>
-              </div>
-            </div>
-            <div className="lg:col-span-2 rounded-xl border border-white/10 bg-black-100/60 p-5">
-              <p className="text-xs uppercase tracking-widest text-cyan-300">Illustrative evaluation · 5 candidates</p>
-              <p className="mt-4 text-sm text-white-100">Server-side paging: first relevant result</p>
-              <p className="mt-1 text-3xl font-bold text-cyan-300">2 → 1</p>
-              <p className="mt-4 text-sm text-white-100">Ranking quality (nDCG)</p>
-              <div className="mt-2 grid grid-cols-2 gap-4 font-mono text-lg"><div><span className="text-white-100">0.69</span><div className="mt-2 h-2 rounded-full bg-white/10"><div className="h-2 w-[69%] rounded-full bg-slate-400" /></div></div><div><span className="text-purple">0.88</span><div className="mt-2 h-2 rounded-full bg-white/10"><div className="h-2 w-[88%] rounded-full bg-purple" /></div></div></div>
-              <p className="mt-4 text-xs leading-relaxed text-white-100">One synthetic scenario. The retry scenario actually worsens after reranking. That is why we measure rather than assume improvements.</p>
-            </div>
+        <section id="journal" className={section + " border-t border-white/10"}>
+          <p className={eyebrow}>Ongoing work</p>
+          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Engineering <span className="portfolio-gradient-title">journal</span></h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-white-100">Notes from what I&apos;m building, testing, and learning. Follow new milestones as the work progresses.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <Link href="/portfolio/journal/local-first-wearable-memory" className={panel + " block hover:border-cyan-300/50"}>
+              <p className="text-xs uppercase tracking-wider text-cyan-300">Dec 20, 2026 · In development</p>
+              <h3 className="mt-3 text-xl font-semibold">Building a wearable AI memory system without vendor AI</h3>
+              <p className="mt-3 text-sm text-white-100">A working capture and dashboard, with local batch transcription as the next milestone.</p>
+              <p className="mt-4 font-semibold text-purple">Read entry →</p>
+            </Link>
+            <Link href="/portfolio/journal/reranking-needs-evaluation" className={panel + " block hover:border-cyan-300/50"}>
+              <p className="text-xs uppercase tracking-wider text-cyan-300">Dec 20, 2026 · Experiment</p>
+              <h3 className="mt-3 text-xl font-semibold">Reranking is not automatically an improvement</h3>
+              <p className="mt-3 text-sm text-white-100">A small synthetic experiment demonstrates why retrieval and ranking must be measured separately.</p>
+              <p className="mt-4 font-semibold text-purple">Read entry →</p>
+            </Link>
           </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <article className={panel}>
-              <p className="text-xs uppercase tracking-widest text-emerald-300">Source available</p>
-              <h3 className="mt-2 text-xl font-bold">NeuroVault</h3>
-              <p className="mt-2 text-sm text-white-100">Inspect a local-first knowledge tool with optional AI enrichment and no required server.</p>
-              <a className="mt-4 inline-block text-emerald-300 hover:underline" href="https://github.com/dalamar96/NeuroVault" target="_blank" rel="noreferrer">GitHub ↗</a>
-            </article>
-            <article className={panel}>
-              <p className="text-xs uppercase tracking-widest text-purple">Source available</p>
-              <h3 className="mt-2 text-xl font-bold">Persistent Knowledge Chatbot</h3>
-              <p className="mt-2 text-sm text-white-100">Inspect an early Python experiment with conversational retrieval and persistent memory.</p>
-              <a className="mt-4 inline-block text-purple hover:underline" href="https://github.com/dalamar96/ChromaDB_Chatbot_Public" target="_blank" rel="noreferrer">GitHub ↗</a>
-            </article>
-          </div>
+          <Link href="/portfolio/journal" className="mt-6 inline-block text-purple font-semibold hover:underline">Explore all journal entries →</Link>
         </section>
 
         <section id="about" className={section + " border-t border-white/10"}>
