@@ -18,7 +18,8 @@ export function generateStaticParams(): RouteParams[] {
   ];
 }
 
-export function generateMetadata({params}:{params:RouteParams}): Metadata {
+export async function generateMetadata({params:routeParams}:{params:Promise<RouteParams>}): Promise<Metadata> {
+  const params = await routeParams;
   const [section,item]=params.slug;
   if(params.slug.length>2) notFound();
   const page=section==="case-studies"?(item?getStudySeo(item):casesSeo):section==="journal"?(item?getJournalSeo(item):journalSeo):undefined;
@@ -76,7 +77,8 @@ function DateLabel({date}:{date:string}) {
   return <time dateTime={date}>{new Intl.DateTimeFormat("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T12:00:00Z"))}</time>;
 }
 
-export default function PortfolioPage({params}:{params:RouteParams}) {
+export default async function PortfolioPage({params:routeParams}:{params:Promise<RouteParams>}) {
+  const params = await routeParams;
   const [section,item] = params.slug;
   if(params.slug.length > 2 || !["case-studies","journal"].includes(section)) notFound();
   if(section==="case-studies" && !item) return <Shell>
